@@ -1,7 +1,7 @@
 # BUILD BEYOND
 ## Game Design Document (GDD)
 
-**Versão:** 0.2  
+**Versão:** 0.5  
 **Última atualização:** 22/12/2026  
 **Engine:** Unity  
 **Status:** Planejamento
@@ -14,7 +14,7 @@
 
 Build Beyond é um RPG sandbox de construção, exploração e combate, inspirado em jogos como Build A Boat for Treasure.
 
-O jogo permitirá que os jogadores construam livremente máquinas, veículos, estruturas e outros projetos utilizando um sistema modular de blocos e componentes.
+O jogo permitirá que os jogadores construam máquinas, veículos, estruturas e outros projetos utilizando um sistema modular de blocos e componentes.
 
 A construção será o principal diferencial do jogo, mas não será obrigatória para aproveitar toda a experiência. Os jogadores também poderão desenvolver seus personagens, participar de combates, enfrentar desafios e competir com outros jogadores.
 
@@ -117,8 +117,6 @@ Funcionalidades planejadas:
 - Salvar construções de outros jogadores.
 - Carregar construções compartilhadas.
 
-O objetivo é criar um ambiente no qual os jogadores possam compartilhar suas criações e aproveitar projetos desenvolvidos pela comunidade.
-
 ---
 
 # 4. Modo Combate
@@ -144,7 +142,7 @@ Regras:
 
 - Cada jogador poderá carregar uma construção.
 - Os jogadores poderão preparar seus projetos antes do início.
-- Quando todos os jogadores estiverem prontos, o carregamento de novas construções será bloqueado.
+- Quando todos estiverem prontos, o carregamento de novas construções será bloqueado.
 - Após o início da partida, não será possível carregar outra construção.
 
 ## 4.4. Progressão das fases
@@ -220,8 +218,6 @@ Exemplos:
 - Permitir ou proibir pistões.
 - Outras restrições relacionadas aos componentes das construções.
 
-O objetivo é oferecer diferentes modalidades de corrida, permitindo que os jogadores definam quais recursos poderão utilizar.
-
 ---
 
 # 6. Sistema de RPG
@@ -229,8 +225,6 @@ O objetivo é oferecer diferentes modalidades de corrida, permitindo que os joga
 ## 6.1. Visão geral
 
 O jogo contará com um sistema de evolução de personagens baseado em níveis, classes e atributos.
-
-A evolução permitirá que os jogadores desenvolvam seus personagens e melhorem suas capacidades de combate.
 
 ## 6.2. Classes
 
@@ -246,8 +240,6 @@ As características, habilidades, especializações e diferenças entre as class
 
 ## 6.3. Sistema de níveis
 
-Os personagens poderão evoluir por meio de um sistema de níveis.
-
 A cada nível conquistado, o jogador receberá 3 pontos de status para distribuir entre os atributos disponíveis.
 
 ## 6.4. Atributos
@@ -260,7 +252,7 @@ A cada nível conquistado, o jogador receberá 3 pontos de status para distribui
 | Vida | Aumenta os pontos de vida do personagem. |
 | Agilidade | Melhora características relacionadas à agilidade. |
 
-A fórmula de evolução e os efeitos numéricos de cada atributo ainda serão definidos.
+As fórmulas de evolução e os efeitos numéricos de cada atributo ainda serão definidos.
 
 ---
 
@@ -272,7 +264,7 @@ O sistema de construção utilizará blocos e componentes modulares.
 
 O jogador poderá combinar diferentes peças para criar estruturas e máquinas com funcionalidades variadas.
 
-## 7.2. Ferramentas
+## 7.2. Ferramentas principais
 
 O sistema contará com as seguintes ferramentas:
 
@@ -286,7 +278,7 @@ O sistema contará com as seguintes ferramentas:
 
 ## 7.3. Conexões
 
-O sistema contará com dois tipos principais de conexões:
+O sistema contará com dois tipos principais de conexões.
 
 **Conexões automáticas**
 
@@ -302,16 +294,12 @@ Alterar a propriedade Âncora de um bloco não deverá remover suas conexões f�
 
 ## 7.4. Controles dos componentes
 
-Os controles iniciais definidos são:
-
 | Componente | Controles |
 |---|---|
 | Rodas | W/S |
 | Servos | A/D |
 
 Esses comandos representam o controle dos componentes das construções, não os comandos de movimentação do personagem.
-
-Outros componentes e seus respectivos controles serão documentados posteriormente.
 
 ## 7.5. Inventário de construção
 
@@ -323,13 +311,9 @@ O consumo será proporcional ao volume das peças, considerando o arredondamento
 
 O jogador poderá modificar a posição e as dimensões dos componentes.
 
-As regras de manipulação, incluindo movimentação, intervalos e referências espaciais, serão documentadas detalhadamente.
-
----
+As regras detalhadas de manipulação serão definidas posteriormente.
 
 ## 7.7. Ferramentas avançadas de edição
-
-O sistema de construção contará com ferramentas avançadas para facilitar a manipulação de blocos e o desenvolvimento de construções complexas.
 
 ### 7.7.1. Seleção múltipla
 
@@ -338,8 +322,6 @@ O jogador poderá selecionar vários blocos simultaneamente e realizar operaçõ
 ### 7.7.2. Seleção retangular
 
 O jogador poderá selecionar blocos por meio de uma área retangular de seleção.
-
-A ferramenta deverá permitir selecionar múltiplos componentes de maneira rápida.
 
 ### 7.7.3. Copiar e colar
 
@@ -357,19 +339,15 @@ O sistema permitirá espelhar construções e grupos de blocos.
 
 O jogador poderá utilizar um sistema de simetria para facilitar a criação de construções simétricas.
 
-Os detalhes de configuração e funcionamento serão definidos posteriormente.
-
 ### 7.7.7. Desfazer e refazer (Undo/Redo)
 
 O sistema permitirá desfazer ações realizadas durante a construção e refazer ações anteriormente desfeitas.
 
 ### 7.7.8. Salvamento durante a edição
 
-O jogador poderá salvar suas construções mesmo enquanto ainda estiver trabalhando nelas, sem precisar finalizar o projeto.
+O jogador poderá salvar suas construções mesmo enquanto ainda estiver trabalhando nelas.
 
 ## 7.8. Sistema de posicionamento e precisão
-
-O sistema de construção utilizará ferramentas de posicionamento espacial para permitir construções precisas e organizadas.
 
 ### 7.8.1. Sistema de grade (Grid)
 
@@ -383,21 +361,17 @@ O jogador poderá consultar e modificar valores numéricos de posicionamento dos
 
 ### 7.8.3. Movimentação por eixos
 
-Será possível movimentar blocos individualmente ou em grupos utilizando os eixos:
-
-- X
-- Y
-- Z
+Será possível movimentar blocos individualmente ou em grupos utilizando os eixos X, Y e Z.
 
 ### 7.8.4. Rotação
 
 O sistema permitirá rotacionar blocos utilizando incrementos configuráveis.
 
-Exemplos de incrementos:
+Exemplos:
 
-- 15°
-- 45°
-- 90°
+- 15°.
+- 45°.
+- 90°.
 
 ### 7.8.5. Redimensionamento
 
@@ -413,11 +387,47 @@ Esse mecanismo será independente do encaixe na grade.
 
 O jogador poderá utilizar diferentes planos de referência durante a construção:
 
-- XY
-- XZ
-- YZ
+- XY.
+- XZ.
+- YZ.
 
-Esses planos permitirão trabalhar com diferentes orientações e referências espaciais.
+## 7.9. Interface e interação
+
+### 7.9.1. Atalhos de teclado
+
+O jogador poderá utilizar atalhos de teclado para alternar entre todas as ferramentas de construção.
+
+### 7.9.2. Barra de ferramentas
+
+O editor terá uma barra de ferramentas permanentemente visível durante a construção.
+
+### 7.9.3. Personalização de atalhos
+
+O jogador poderá personalizar os atalhos de teclado das ferramentas.
+
+### 7.9.4. Seleção pela roda do mouse
+
+O jogador poderá utilizar a roda do mouse para selecionar e alternar entre ferramentas de construção.
+
+### 7.9.5. Câmera livre
+
+O editor contará com uma câmera livre em terceira pessoa, permitindo observar a construção de diferentes ângulos.
+
+### 7.9.6. Perspectiva e ortográfica
+
+O jogador poderá alternar entre os modos de câmera em perspectiva e ortográfica.
+
+### 7.9.7. Visualização Wireframe
+
+O editor contará com um modo de visualização em arame (Wireframe), permitindo visualizar a estrutura dos blocos e construções.
+
+### 7.9.8. Ocultação temporária
+
+O jogador poderá ocultar temporariamente blocos individuais ou grupos de blocos para facilitar a edição.
+
+A ocultação não deverá ser confundida com a exclusão dos componentes da construção.
+
+---
 
 # 8. Movimentação do personagem
 
@@ -479,7 +489,10 @@ Os seguintes sistemas estão previstos para desenvolvimento, mas ainda não poss
 | Versão | Data | Alterações |
 |---|---|---|
 | 0.1 | 22/12/2026 | Criação da documentação inicial. |
-| 0.2 | 22/12/2026 | Confirmação dos controles, escolha da Unity e definição do foco inicial em multiplayer online. |
+| 0.2 | 22/12/2026 | Confirmação dos controles, Unity e foco multiplayer. |
+| 0.3 | 22/12/2026 | Definição das ferramentas avançadas de edição. |
+| 0.4 | 22/12/2026 | Definição do sistema de posicionamento e precisão. |
+| 0.5 | 22/12/2026 | Definição da interface e interação do editor. |
 
 ---
 
