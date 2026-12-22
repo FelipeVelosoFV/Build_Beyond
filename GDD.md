@@ -1,7 +1,7 @@
 # BUILD BEYOND
 ## Game Design Document (GDD)
 
-**Versão:** 0.9  
+**Versão:** 1.0  
 **Última atualização:** 22/12/2026  
 **Engine:** Unity  
 **Status:** Planejamento
@@ -281,27 +281,47 @@ O sistema contará com as seguintes ferramentas:
 - **Espacial:** manipular a posição e a organização espacial das construções.
 - **Âncora:** controlar a ancoragem da construção e iniciar ou encerrar sua simulação física.
 
-A ferramenta Conector será destinada às conexões lógicas, não às conexões físicas.
-
 ## 7.3. Conexões
 
 O sistema contará com conexões físicas e lógicas, tratadas separadamente.
 
-**Conexões automáticas**
+### 7.3.1. Conexões físicas
 
-Permitirão conectar componentes automaticamente de acordo com as configurações do sistema. Também permitirão configurar componentes por meio de teclas de atalho.
+As conexões físicas serão estabelecidas automaticamente durante a construção.
 
-**Conexões lógicas manuais**
+Dois blocos estarão fisicamente conectados quando estiverem encostados.
 
-Permitirão que o jogador escolha explicitamente os componentes que deseja conectar utilizando a ferramenta Conector.
+A conexão física também existirá quando dois blocos ocuparem parcial ou totalmente o mesmo espaço.
 
-A ferramenta Conector será utilizada para conexões lógicas, não para estabelecer ou restaurar conexões físicas.
+Regras:
+
+- Blocos poderão ocupar o mesmo espaço.
+- A sobreposição parcial ou total não impedirá a conexão física.
+- A conexão física será estabelecida automaticamente pelo contato entre os blocos.
+- Não haverá ferramenta específica para criar conexões físicas manualmente.
+- As conexões físicas serão estabelecidas durante a construção.
+
+Quando blocos perderem suas conexões físicas durante a simulação, não haverá reconexão física manual.
+
+Se uma parte da construção for destruída ou separada, o jogador precisará recarregar a construção para recuperá-la.
+
+### 7.3.2. Conexões lógicas
+
+As conexões lógicas permitirão estabelecer relações entre componentes para controlar funcionalidades das construções.
+
+A ferramenta Conector será destinada exclusivamente à criação de conexões lógicas.
+
+Permitirão que o jogador escolha explicitamente os componentes que deseja conectar.
+
+### 7.3.3. Conexões automáticas
+
+O sistema contará com conexões automáticas configuráveis por teclas de atalho.
+
+As conexões físicas e lógicas serão tratadas separadamente.
 
 Alterar a propriedade Âncora de um bloco não deverá remover suas conexões físicas existentes.
 
 Uma mesma construção poderá possuir vários conjuntos independentes de peças conectadas.
-
-O método para restaurar conexões físicas entre partes separadas ainda será definido.
 
 ## 7.4. Controles dos componentes
 
@@ -563,13 +583,17 @@ Quando um bloco for destruído, os blocos conectados a ele poderão sofrer conse
 
 Essas consequências poderão incluir perda de sustentação ou separação entre blocos.
 
-Uma construção poderá se dividir em vários conjuntos independentes de blocos conectados.
+Uma construção poderá se dividir em vários conjuntos independentes de blocos.
 
 Quando isso acontecer, cada conjunto deverá funcionar como um objeto físico independente.
 
 Blocos que perderem sua sustentação deverão cair sob efeito da gravidade.
 
-As regras específicas de sustentação, separação e comportamento estrutural ainda serão definidas.
+As partes separadas deverão preservar suas velocidades e rotações de acordo com a simulação física normal.
+
+Não haverá reconexão física durante a simulação.
+
+As conexões físicas serão estabelecidas somente durante a construção. Caso uma parte seja perdida ou separada, o jogador precisará recarregar a construção para recuperá-la.
 
 ### 7.11.5. Estabilidade e equilíbrio
 
@@ -594,27 +618,43 @@ Exemplos:
 
 O jogador não precisará utilizar exclusivamente blocos de espinho para causar dano por contato.
 
-### 7.12.2. Cálculo do dano
+### 7.12.2. Velocidade mínima e cálculo do dano
 
-O dano por impacto dependerá da velocidade relativa entre os objetos no momento da colisão.
+Existirá uma velocidade mínima de impacto para que uma colisão possa causar dano.
+
+Colisões abaixo desse limite ainda poderão empurrar ou movimentar os objetos, mas não causarão dano.
+
+Acima da velocidade mínima, o dano aumentará progressivamente conforme a velocidade relativa entre os objetos no momento da colisão.
 
 A massa não será utilizada diretamente no cálculo do dano por impacto.
 
 Isso permitirá que jogadores construam máquinas gigantescas e leves, modificando manualmente a massa dos blocos sem perder a possibilidade de causar dano por velocidade.
 
-A velocidade mínima necessária para causar dano e a fórmula exata ainda serão definidas.
+A fórmula exata ainda será definida.
 
-### 7.12.3. Colisões próprias
+### 7.12.3. Distribuição do dano
+
+O dano poderá ser distribuído entre o bloco que recebeu diretamente o impacto e outros blocos da construção.
+
+As regras de distribuição e propagação do dano ainda serão definidas.
+
+### 7.12.4. Destruição por impacto
+
+Caso o dano recebido ultrapasse a resistência de um bloco, ele poderá ser destruído.
+
+A resistência continuará sendo determinada pelo material do bloco.
+
+### 7.12.5. Colisões próprias
 
 Uma construção não poderá causar dano a si mesma.
 
 Partes da mesma construção poderão colidir fisicamente, mas essas colisões não deverão provocar dano entre seus próprios blocos.
 
-### 7.12.4. Blocos ancorados
+### 7.12.6. Blocos ancorados
 
 Blocos ancorados serão imunes a danos físicos causados por impacto.
 
-### 7.12.5. Consequências das colisões
+### 7.12.7. Consequências das colisões
 
 As colisões deverão alterar o movimento das construções de acordo com a simulação física.
 
@@ -714,6 +754,7 @@ Os seguintes sistemas estão previstos para desenvolvimento, mas ainda não poss
 | 0.7 | 22/12/2026 | Definição do cálculo individual de dano por explosões e da relação entre densidade total e flutuação ou afundamento das construções. |
 | 0.8 | 22/12/2026 | Definição da influência da distribuição de massa no equilíbrio, gravidade não modificável pelo jogador e consequências estruturais da destruição de blocos. |
 | 0.9 | 22/12/2026 | Definição do sistema de densidade e comportamento da água, dano por impacto, colisões, separação de estruturas e simulação física no editor. |
+| 1.0 | 22/12/2026 | Definição da velocidade mínima e progressão do dano por impacto, distribuição de dano, destruição por impacto, regras de reconexão física e conexões automáticas por contato e sobreposição de blocos. |
 
 ---
 
