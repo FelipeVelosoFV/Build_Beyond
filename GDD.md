@@ -327,6 +327,46 @@ As regras de manipulação, incluindo movimentação, intervalos e referências 
 
 ---
 
+## 7.7. Ferramentas avançadas de edição
+
+O sistema de construção contará com ferramentas avançadas para facilitar a manipulação de blocos e o desenvolvimento de construções complexas.
+
+### 7.7.1. Seleção múltipla
+
+O jogador poderá selecionar vários blocos simultaneamente e realizar operações sobre todos os elementos selecionados.
+
+### 7.7.2. Seleção retangular
+
+O jogador poderá selecionar blocos por meio de uma área retangular de seleção.
+
+A ferramenta deverá permitir selecionar múltiplos componentes de maneira rápida.
+
+### 7.7.3. Copiar e colar
+
+O jogador poderá copiar grupos de blocos e colá-los em outras posições da construção.
+
+### 7.7.4. Rotação individual
+
+Será possível rotacionar blocos individualmente, permitindo ajustar sua orientação durante a construção.
+
+### 7.7.5. Espelhamento
+
+O sistema permitirá espelhar construções e grupos de blocos.
+
+### 7.7.6. Sistema de simetria
+
+O jogador poderá utilizar um sistema de simetria para facilitar a criação de construções simétricas.
+
+Os detalhes de configuração e funcionamento serão definidos posteriormente.
+
+### 7.7.7. Desfazer e refazer (Undo/Redo)
+
+O sistema permitirá desfazer ações realizadas durante a construção e refazer ações anteriormente desfeitas.
+
+### 7.7.8. Salvamento durante a edição
+
+O jogador poderá salvar suas construções mesmo enquanto ainda estiver trabalhando nelas, sem precisar finalizar o projeto.
+
 # 8. Movimentação do personagem
 
 O personagem contará inicialmente com as seguintes mecânicas:
