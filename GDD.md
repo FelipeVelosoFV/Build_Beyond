@@ -367,6 +367,58 @@ O sistema permitirá desfazer ações realizadas durante a construção e refaze
 
 O jogador poderá salvar suas construções mesmo enquanto ainda estiver trabalhando nelas, sem precisar finalizar o projeto.
 
+## 7.8. Sistema de posicionamento e precisão
+
+O sistema de construção utilizará ferramentas de posicionamento espacial para permitir construções precisas e organizadas.
+
+### 7.8.1. Sistema de grade (Grid)
+
+Os blocos utilizarão um sistema de grade como referência para seu posicionamento.
+
+O encaixe na grade será obrigatório e não poderá ser desativado temporariamente pelo jogador.
+
+### 7.8.2. Coordenadas numéricas
+
+O jogador poderá consultar e modificar valores numéricos de posicionamento dos componentes.
+
+### 7.8.3. Movimentação por eixos
+
+Será possível movimentar blocos individualmente ou em grupos utilizando os eixos:
+
+- X
+- Y
+- Z
+
+### 7.8.4. Rotação
+
+O sistema permitirá rotacionar blocos utilizando incrementos configuráveis.
+
+Exemplos de incrementos:
+
+- 15°
+- 45°
+- 90°
+
+### 7.8.5. Redimensionamento
+
+Os blocos poderão ser redimensionados livremente, sem limitação obrigatória a dimensões inteiras.
+
+### 7.8.6. Encaixe automático entre peças
+
+O sistema permitirá encaixar automaticamente blocos próximos uns dos outros.
+
+Esse mecanismo será independente do encaixe na grade.
+
+### 7.8.7. Planos de referência
+
+O jogador poderá utilizar diferentes planos de referência durante a construção:
+
+- XY
+- XZ
+- YZ
+
+Esses planos permitirão trabalhar com diferentes orientações e referências espaciais.
+
 # 8. Movimentação do personagem
 
 O personagem contará inicialmente com as seguintes mecânicas:
