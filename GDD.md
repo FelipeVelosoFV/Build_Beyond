@@ -1,7 +1,7 @@
 # BUILD BEYOND
 ## Game Design Document (GDD)
 
-**Versão:** 0.6  
+**Versão:** 0.7  
 **Última atualização:** 22/12/2026  
 **Engine:** Unity  
 **Status:** Planejamento
@@ -502,6 +502,8 @@ Não haverá deformação dos blocos antes da destruição.
 
 Explosões e habilidades dos jogadores poderão destruir blocos e construções.
 
+O dano causado por explosões será calculado individualmente para cada bloco atingido, considerando a resistência do bloco e a intensidade da explosão.
+
 O sistema de fogo não fará parte do jogo.
 
 Os tipos de explosões, alcance, intensidade e regras específicas de destruição ainda serão definidos.
@@ -510,9 +512,11 @@ Os tipos de explosões, alcance, intensidade e regras específicas de destruiç�
 
 A água afetará a física das construções.
 
-O comportamento deverá considerar a possibilidade de construções flutuarem ou afundarem.
+A densidade total de uma construção determinará se ela flutuará ou afundará na água.
 
-As regras de flutuação, densidade e interação com a água ainda serão definidas.
+Portanto, a composição e a massa dos blocos utilizados poderão influenciar o comportamento da construção quando estiver na água.
+
+As fórmulas, os limites de densidade e os demais detalhes da interação com a água ainda serão definidos.
 
 ---
 
@@ -585,6 +589,7 @@ Os seguintes sistemas estão previstos para desenvolvimento, mas ainda não poss
 | 0.4 | 22/12/2026 | Definição do sistema de posicionamento e precisão. |
 | 0.5 | 22/12/2026 | Definição da interface e interação do editor. |
 | 0.6 | 22/12/2026 | Definição das propriedades físicas dos blocos, materiais, dano, destruição, interação com água e controles de esquiva. |
+| 0.7 | 22/12/2026 | Definição da flutuação baseada na densidade total da construção e do cálculo individual de dano causado por explosões. |
 
 ---
 
