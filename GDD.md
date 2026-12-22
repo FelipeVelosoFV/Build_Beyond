@@ -1,8 +1,9 @@
 # BUILD BEYOND
 ## Game Design Document (GDD)
 
-**Versão:** 0.1  
-**Data:** 22/12/2026  
+**Versão:** 0.2  
+**Última atualização:** 22/12/2026  
+**Engine:** Unity  
 **Status:** Planejamento
 
 ---
@@ -11,15 +12,21 @@
 
 ## 1.1. Conceito
 
-Build Beyond é um RPG sandbox com foco em construção, exploração e combate, inspirado em jogos como Build A Boat for Treasure.
+Build Beyond é um RPG sandbox de construção, exploração e combate, inspirado em jogos como Build A Boat for Treasure.
 
 O jogo permitirá que os jogadores construam livremente máquinas, veículos, estruturas e outros projetos utilizando um sistema modular de blocos e componentes.
 
-Apesar de a construção ser o principal diferencial do jogo, ela não será obrigatória para aproveitar toda a experiência. O jogador também poderá desenvolver seu personagem, participar de combates, enfrentar desafios e competir com outros jogadores.
+A construção será o principal diferencial do jogo, mas não será obrigatória para aproveitar toda a experiência. Os jogadores também poderão desenvolver seus personagens, participar de combates, enfrentar desafios e competir com outros jogadores.
 
-A proposta é combinar a liberdade criativa de jogos sandbox com sistemas tradicionais de RPG, oferecendo diferentes formas de jogar e progredir.
+A proposta é combinar a liberdade criativa dos jogos sandbox com sistemas tradicionais de RPG.
 
-## 1.2. Pilares do jogo
+## 1.2. Engine
+
+O desenvolvimento será realizado utilizando a engine Unity.
+
+As decisões técnicas, arquiteturais e de implementação relacionadas à Unity serão documentadas neste próprio GDD.
+
+## 1.3. Pilares do jogo
 
 - **Construção:** oferecer liberdade criativa para desenvolver construções simples ou complexas.
 - **RPG:** permitir a evolução dos personagens por meio de níveis, atributos e classes.
@@ -27,7 +34,15 @@ A proposta é combinar a liberdade criativa de jogos sandbox com sistemas tradic
 - **Competitividade:** permitir disputas entre jogadores por meio de corridas e combates.
 - **Compartilhamento:** possibilitar que jogadores publiquem, descubram e utilizem construções desenvolvidas por outras pessoas.
 
-## 1.3. Modos de jogo
+## 1.4. Multiplayer
+
+O projeto terá foco inicial em multiplayer online.
+
+Os sistemas de construção, combate e corrida deverão considerar a interação entre múltiplos jogadores.
+
+---
+
+# 2. Modos de jogo
 
 O jogo contará inicialmente com três modos principais:
 
@@ -37,21 +52,19 @@ O jogo contará inicialmente com três modos principais:
 
 Os modos poderão ser acessados por meio de salas públicas ou privadas, conforme suas respectivas regras.
 
----
+# 3. Modo Construção
 
-# 2. Modo Construção
-
-## 2.1. Visão geral
+## 3.1. Visão geral
 
 O modo Construção será o principal ambiente de criação do jogo.
 
 Os jogadores poderão desenvolver projetos livremente, testar suas funcionalidades e compartilhar suas criações com outros jogadores.
 
-## 2.2. Espaços de construção
+## 3.2. Espaços de construção
 
 Cada jogador terá seu próprio espaço de construção.
 
-Regras iniciais:
+Regras:
 
 - Cada espaço terá um limite de área horizontal.
 - Não haverá limite de altura para construções.
@@ -61,7 +74,7 @@ Regras iniciais:
 
 Exemplo: um jogador poderá construir um carro dentro de seu espaço e dirigi-lo livremente para fora dele.
 
-## 2.3. Salas
+## 3.3. Salas
 
 O jogador poderá:
 
@@ -69,7 +82,7 @@ O jogador poderá:
 - Criar uma sala privada.
 - Entrar em uma sala pública.
 
-## 2.4. Construção colaborativa
+## 3.4. Construção colaborativa
 
 Jogadores poderão solicitar autorização para entrar no espaço de construção de outro jogador.
 
@@ -77,21 +90,21 @@ Caso a solicitação seja aceita, poderão construir em conjunto.
 
 As permissões e regras específicas de colaboração ainda serão definidas.
 
-## 2.5. PvP e destruição
+## 3.5. PvP e destruição
 
 O modo contará com PvP opcional.
 
 Quando dois jogadores ativarem o PvP, poderão destruir as construções um do outro.
 
-As regras de dano, resistência e destruição dos blocos serão documentadas posteriormente.
+As regras de dano, resistência e destruição dos blocos serão definidas posteriormente.
 
-## 2.6. Salvamento e carregamento
+## 3.6. Salvamento e carregamento
 
 Os jogadores poderão salvar suas construções e carregá-las posteriormente.
 
 O sistema deverá permitir que um jogador mantenha diferentes projetos e alterne entre eles.
 
-## 2.7. Compartilhamento de construções
+## 3.7. Compartilhamento de construções
 
 Será desenvolvido um sistema para publicação e descoberta de construções.
 
@@ -108,22 +121,22 @@ O objetivo é criar um ambiente no qual os jogadores possam compartilhar suas cr
 
 ---
 
-# 3. Modo Combate
+# 4. Modo Combate
 
-## 3.1. Visão geral
+## 4.1. Visão geral
 
 O modo Combate será uma experiência cooperativa baseada em fases e desafios progressivos.
 
 Os jogadores poderão utilizar construções próprias para enfrentar os desafios, mas também deverão ser capazes de lutar utilizando seus personagens.
 
-## 3.2. Salas e jogadores
+## 4.2. Salas e jogadores
 
 - O jogador poderá criar uma sala pública ou privada.
 - Também poderá entrar em salas públicas.
 - O modo permitirá partidas solo.
 - O limite será de 5 jogadores por sala.
 
-## 3.3. Preparação
+## 4.3. Preparação
 
 Durante a preparação, cada jogador terá seu próprio espaço para carregar uma construção.
 
@@ -134,7 +147,7 @@ Regras:
 - Quando todos os jogadores estiverem prontos, o carregamento de novas construções será bloqueado.
 - Após o início da partida, não será possível carregar outra construção.
 
-## 3.4. Progressão das fases
+## 4.4. Progressão das fases
 
 A experiência será composta por 10 fases.
 
@@ -149,7 +162,7 @@ Tipos de desafios planejados:
 
 A décima fase contará com um chefe final (Boss).
 
-## 3.5. Combate utilizando o personagem
+## 4.5. Combate utilizando o personagem
 
 A destruição da construção não significará a eliminação definitiva da capacidade de combate do jogador.
 
@@ -159,22 +172,22 @@ Esse sistema estará diretamente relacionado à evolução do personagem, às cl
 
 ---
 
-# 4. Modo Corrida
+# 5. Modo Corrida
 
-## 4.1. Visão geral
+## 5.1. Visão geral
 
 O modo Corrida será uma experiência competitiva na qual os jogadores utilizarão construções próprias para disputar percursos.
 
 A proposta não será limitar os jogadores à criação de carros convencionais. Diferentes tipos de veículos e máquinas poderão ser utilizados, dependendo das regras da sala.
 
-## 4.2. Salas e jogadores
+## 5.2. Salas e jogadores
 
 - O jogador poderá criar uma sala pública ou privada.
 - Também poderá entrar em salas existentes.
 - O mínimo será de 2 jogadores.
 - O máximo será de 10 jogadores.
 
-## 4.3. Preparação
+## 5.3. Preparação
 
 Durante a preparação, cada jogador terá seu próprio espaço para carregar uma construção.
 
@@ -184,7 +197,7 @@ Regras:
 - O carregamento ficará disponível durante a preparação.
 - Quando todos estiverem prontos, novas construções não poderão ser carregadas.
 
-## 4.4. Mapas iniciais
+## 5.4. Mapas iniciais
 
 Inicialmente, serão disponibilizados dois mapas:
 
@@ -194,13 +207,13 @@ Um percurso predominantemente reto, permitindo disputas de velocidade e testes d
 
 **Mapa 2 — Pista com curvas**
 
-Uma pista de corrida convencional, com curvas e mudanças de direção.
+Uma pista convencional de corrida, com curvas e mudanças de direção.
 
-## 4.5. Configurações da sala
+## 5.5. Configurações da sala
 
 O criador da sala poderá personalizar as regras da corrida.
 
-Exemplos de configurações:
+Exemplos:
 
 - Permitir ou proibir jatos.
 - Permitir ou proibir turbo.
@@ -211,15 +224,15 @@ O objetivo é oferecer diferentes modalidades de corrida, permitindo que os joga
 
 ---
 
-# 5. Sistema de RPG
+# 6. Sistema de RPG
 
-## 5.1. Visão geral
+## 6.1. Visão geral
 
 O jogo contará com um sistema de evolução de personagens baseado em níveis, classes e atributos.
 
 A evolução permitirá que os jogadores desenvolvam seus personagens e melhorem suas capacidades de combate.
 
-## 5.2. Classes
+## 6.2. Classes
 
 O sistema contará inicialmente com cinco classes:
 
@@ -229,17 +242,15 @@ O sistema contará inicialmente com cinco classes:
 4. Tanque.
 5. Atirador.
 
-As características, habilidades, especializações e diferenças entre as classes serão definidas em documentação futura.
+As características, habilidades, especializações e diferenças entre as classes serão definidas posteriormente.
 
-## 5.3. Sistema de níveis
+## 6.3. Sistema de níveis
 
 Os personagens poderão evoluir por meio de um sistema de níveis.
 
 A cada nível conquistado, o jogador receberá 3 pontos de status para distribuir entre os atributos disponíveis.
 
-## 5.4. Atributos
-
-Os atributos iniciais serão:
+## 6.4. Atributos
 
 | Atributo | Função |
 |---|---|
@@ -253,15 +264,15 @@ A fórmula de evolução e os efeitos numéricos de cada atributo ainda serão d
 
 ---
 
-# 6. Sistema de Construção
+# 7. Sistema de Construção
 
-## 6.1. Visão geral
+## 7.1. Visão geral
 
 O sistema de construção utilizará blocos e componentes modulares.
 
 O jogador poderá combinar diferentes peças para criar estruturas e máquinas com funcionalidades variadas.
 
-## 6.2. Ferramentas
+## 7.2. Ferramentas
 
 O sistema contará com as seguintes ferramentas:
 
@@ -273,13 +284,13 @@ O sistema contará com as seguintes ferramentas:
 - **Propriedades:** acessar e modificar propriedades dos componentes.
 - **Espacial:** manipular a posição e a organização espacial das construções.
 
-## 6.3. Conexões
+## 7.3. Conexões
 
 O sistema contará com dois tipos principais de conexões:
 
 **Conexões automáticas**
 
-Permitirão conectar componentes automaticamente de acordo com as configurações do sistema.
+Permitirão conectar componentes automaticamente de acordo com as configurações do sistema. Também permitirão configurar componentes por meio de teclas de atalho.
 
 **Conexões manuais**
 
@@ -289,36 +300,71 @@ As conexões físicas e lógicas serão tratadas separadamente.
 
 Alterar a propriedade Âncora de um bloco não deverá remover suas conexões físicas existentes.
 
-## 6.4. Inventário de construção
+## 7.4. Controles dos componentes
+
+Os controles iniciais definidos são:
+
+| Componente | Controles |
+|---|---|
+| Rodas | W/S |
+| Servos | A/D |
+
+Esses comandos representam o controle dos componentes das construções, não os comandos de movimentação do personagem.
+
+Outros componentes e seus respectivos controles serão documentados posteriormente.
+
+## 7.5. Inventário de construção
 
 Os blocos utilizados nas construções serão consumidos do inventário do jogador.
 
 O consumo será proporcional ao volume das peças, considerando o arredondamento para o inteiro mais próximo.
 
-## 6.5. Manipulação espacial
+## 7.6. Manipulação espacial
 
 O jogador poderá modificar a posição e as dimensões dos componentes.
 
-As regras de manipulação, incluindo movimentação, intervalos e referências espaciais, serão documentadas detalhadamente na seção técnica do sistema de construção.
+As regras de manipulação, incluindo movimentação, intervalos e referências espaciais, serão documentadas detalhadamente.
 
 ---
 
-# 7. Movimentação do personagem
+# 8. Movimentação do personagem
 
 O personagem contará inicialmente com as seguintes mecânicas:
 
-- Movimentação convencional.
-- Corrida, ativada por dois comandos consecutivos de movimentação para frente.
-- Esquiva.
-- Pulo duplo.
+| Mecânica | Controle |
+|---|---|
+| Movimentação convencional | A definir |
+| Corrida | Dois comandos W consecutivos |
+| Pulo duplo | Dois comandos Espaço consecutivos |
+| Esquiva | A definir |
 
 Os parâmetros de velocidade, duração, recarga e demais propriedades serão definidos posteriormente.
 
 ---
 
-# 8. Sistemas futuros
+# 9. Tecnologia e implementação
 
-Os seguintes sistemas estão previstos para desenvolvimento, mas ainda não possuem especificações suficientes para serem considerados definidos:
+## 9.1. Engine
+
+O projeto utilizará a Unity como engine de desenvolvimento.
+
+## 9.2. Multiplayer online
+
+O desenvolvimento inicial terá foco em multiplayer online.
+
+A arquitetura de rede, sincronização de jogadores, sincronização de construções, gerenciamento de salas e persistência de dados ainda serão especificados.
+
+## 9.3. Documentação técnica
+
+As decisões de implementação deverão ser registradas neste GDD, junto das respectivas mecânicas.
+
+A documentação técnica deverá acompanhar as decisões de design para garantir consistência entre o comportamento planejado e sua implementação na Unity.
+
+---
+
+# 10. Sistemas futuros
+
+Os seguintes sistemas estão previstos para desenvolvimento, mas ainda não possuem especificações suficientes:
 
 - Sistema de habilidades.
 - Sistema de equipamentos.
@@ -332,23 +378,24 @@ Os seguintes sistemas estão previstos para desenvolvimento, mas ainda não poss
 - Sistema de física e destruição avançada.
 - Sistema de publicação e gerenciamento da comunidade.
 - Sistema de salvamento de progresso.
+- Arquitetura de rede e sincronização multiplayer.
 
 ---
 
-# 9. Histórico de versões
+# 11. Histórico de versões
 
 | Versão | Data | Alterações |
 |---|---|---|
-| 0.1 | 22/12/2026 | Criação da documentação inicial e definição dos principais modos e sistemas. |
+| 0.1 | 22/12/2026 | Criação da documentação inicial. |
+| 0.2 | 22/12/2026 | Confirmação dos controles, escolha da Unity e definição do foco inicial em multiplayer online. |
 
 ---
 
-# 10. Observações
+# 12. Regras de documentação
 
-Este documento representa a visão inicial de design de Build Beyond.
-
-As mecânicas descritas poderão receber alterações conforme o desenvolvimento avançar.
-
-Nenhuma funcionalidade deve ser considerada implementada apenas por estar documentada neste arquivo.
-
-As decisões aprovadas devem ser preservadas e atualizadas formalmente quando houver mudanças.
+1. Decisões aprovadas devem ser documentadas neste arquivo.
+2. Sugestões não aprovadas não devem ser tratadas como funcionalidades definitivas.
+3. Mecânicas ainda indefinidas devem ser identificadas como pendentes.
+4. Alterações em sistemas existentes devem considerar suas dependências.
+5. Funcionalidades documentadas não devem ser consideradas implementadas automaticamente.
+6. O GDD deve permanecer atualizado durante todo o desenvolvimento.
