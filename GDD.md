@@ -1,7 +1,7 @@
 # BUILD BEYOND
 ## Game Design Document (GDD)
 
-**Versão:** 0.5  
+**Versão:** 0.6  
 **Última atualização:** 22/12/2026  
 **Engine:** Unity  
 **Status:** Planejamento
@@ -52,6 +52,8 @@ O jogo contará inicialmente com três modos principais:
 
 Os modos poderão ser acessados por meio de salas públicas ou privadas, conforme suas respectivas regras.
 
+---
+
 # 3. Modo Construção
 
 ## 3.1. Visão geral
@@ -96,7 +98,9 @@ O modo contará com PvP opcional.
 
 Quando dois jogadores ativarem o PvP, poderão destruir as construções um do outro.
 
-As regras de dano, resistência e destruição dos blocos serão definidas posteriormente.
+Os blocos terão propriedades próprias de resistência, que variarão de acordo com o material utilizado.
+
+O jogador não poderá modificar diretamente a resistência dos blocos.
 
 ## 3.6. Salvamento e carregamento
 
@@ -292,6 +296,8 @@ As conexões físicas e lógicas serão tratadas separadamente.
 
 Alterar a propriedade Âncora de um bloco não deverá remover suas conexões físicas existentes.
 
+Uma mesma construção poderá possuir vários conjuntos independentes de peças conectadas.
+
 ## 7.4. Controles dos componentes
 
 | Componente | Controles |
@@ -427,6 +433,87 @@ O jogador poderá ocultar temporariamente blocos individuais ou grupos de blocos
 
 A ocultação não deverá ser confundida com a exclusão dos componentes da construção.
 
+## 7.10. Propriedades dos blocos
+
+Cada bloco possuirá propriedades próprias que poderão influenciar seu comportamento e sua interação com o ambiente.
+
+### 7.10.1. Massa
+
+Todos os blocos possuirão massa.
+
+O jogador poderá modificar manualmente a massa de cada bloco.
+
+### 7.10.2. Materiais
+
+O jogo contará com diferentes materiais para os blocos.
+
+Exemplos:
+
+- Madeira.
+- Metal.
+- Pedra.
+
+Cada material possuirá propriedades físicas distintas.
+
+A resistência dos blocos dependerá do material utilizado.
+
+O jogador não poderá modificar diretamente a resistência de um bloco.
+
+### 7.10.3. Transparência
+
+O jogador poderá modificar a transparência dos blocos.
+
+### 7.10.4. Colisão
+
+O jogador poderá definir se um bloco será sólido ou atravessável.
+
+### 7.10.5. Âncora
+
+O jogador poderá definir se um bloco será ancorado ou livre.
+
+- **Ancorado:** não ficará sujeito à física da mesma maneira que um bloco livre.
+- **Livre:** ficará sujeito à física.
+
+A alteração dessa propriedade não deverá remover as conexões físicas existentes.
+
+### 7.10.6. Atrito
+
+O jogador poderá configurar o atrito dos blocos.
+
+### 7.10.7. Elasticidade
+
+O jogador poderá configurar a elasticidade dos blocos, influenciando seu comportamento em colisões e impactos.
+
+### 7.10.8. Emissão de luz
+
+Os blocos poderão emitir luz própria.
+
+## 7.11. Dano, destruição e ambiente
+
+### 7.11.1. Dano individual
+
+Os blocos poderão sofrer dano individualmente e serem destruídos.
+
+A resistência dependerá do material utilizado.
+
+Não haverá deformação dos blocos antes da destruição.
+
+### 7.11.2. Explosões e habilidades
+
+Explosões e habilidades dos jogadores poderão destruir blocos e construções.
+
+O sistema de fogo não fará parte do jogo.
+
+Os tipos de explosões, alcance, intensidade e regras específicas de destruição ainda serão definidos.
+
+### 7.11.3. Água e flutuação
+
+A água afetará a física das construções.
+
+O comportamento deverá considerar a possibilidade de construções flutuarem ou afundarem.
+
+As regras de flutuação, densidade e interação com a água ainda serão definidas.
+
 ---
 
 # 8. Movimentação do personagem
@@ -438,7 +525,11 @@ O personagem contará inicialmente com as seguintes mecânicas:
 | Movimentação convencional | A definir |
 | Corrida | Dois comandos W consecutivos |
 | Pulo duplo | Dois comandos Espaço consecutivos |
-| Esquiva | A definir |
+| Esquiva para direita | Dois comandos D consecutivos |
+| Esquiva para esquerda | Dois comandos A consecutivos |
+| Esquiva para trás | Dois comandos S consecutivos |
+
+Não haverá esquiva para frente, pois o comando W duplo será utilizado para ativar a corrida.
 
 Os parâmetros de velocidade, duração, recarga e demais propriedades serão definidos posteriormente.
 
@@ -493,6 +584,7 @@ Os seguintes sistemas estão previstos para desenvolvimento, mas ainda não poss
 | 0.3 | 22/12/2026 | Definição das ferramentas avançadas de edição. |
 | 0.4 | 22/12/2026 | Definição do sistema de posicionamento e precisão. |
 | 0.5 | 22/12/2026 | Definição da interface e interação do editor. |
+| 0.6 | 22/12/2026 | Definição das propriedades físicas dos blocos, materiais, dano, destruição, interação com água e controles de esquiva. |
 
 ---
 
